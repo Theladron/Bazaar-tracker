@@ -1,0 +1,15 @@
+# Keep LF line endings for everyone (Windows, macOS, Linux).
+# Git checks out and stores these files with LF so Docker shell scripts work.
+* text=auto eol=lf
+
+# Shell entrypoints (required for Linux containers)
+*.sh text eol=lf
+docker-entrypoint.sh text eol=lf
+
+# Project text sources
+*.{js,jsx,mjs,cjs,json,css,html,yml,yaml,md,env,example} text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+
+# Binary / generated — do not alter
+*.{png,jpg,jpeg,webp,gif,ico,svg,db,wasm} binary

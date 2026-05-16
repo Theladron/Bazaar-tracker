@@ -1,0 +1,52 @@
+# Dev stack with hot reload: bind-mounts + polling (Windows-friendly).
+# SQLite lives in a Docker volume (no host data/ folder required).
+# Edit backend/src and frontend/src without rebuild.
+#
+# Colleague setup: clone repo → docker compose up --build → open http://localhost:7843
+#
+# Reset database: docker compose down -v
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "${BAZAAR_API_PORT:-48291}:${BAZAAR_API_PORT:-48291}"
+    environment:
+      NODE_ENV: development
+      BACKEND_PORT: "${BAZAAR_API_PORT:-48291}"
+      BAZAAR_API_PORT: "${BAZAAR_API_PORT:-48291}"
+      DB_PATH: /data/bazaar.db
+    volumes:
+      - bazaar_data:/data
+      - ./backend/src:/app/src
+    command: npm run dev
+    container_name: bazaar-api
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BAZAAR_API_PORT: "${BAZAAR_API_PORT:-48291}"
+        BAZAAR_WEB_PORT: "${BAZAAR_WEB_PORT:-7843}"
+    ports:
+      - "${BAZAAR_WEB_PORT:-7843}:${BAZAAR_WEB_PORT:-7843}"
+    environment:
+      NODE_ENV: development
+      PORT: "${BAZAAR_WEB_PORT:-7843}"
+      BAZAAR_WEB_PORT: "${BAZAAR_WEB_PORT:-7843}"
+      BAZAAR_API_PORT: "${BAZAAR_API_PORT:-48291}"
+      VITE_PROXY_TARGET: http://backend:${BAZAAR_API_PORT:-48291}
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.js:/app/vite.config.js
+    command: npm run dev
+    depends_on:
+      - backend
+    container_name: bazaar-web
+
+volumes:
+  bazaar_data:

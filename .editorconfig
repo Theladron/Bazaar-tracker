@@ -1,0 +1,17 @@
+# Editor defaults (VS Code / Cursor pick this up automatically)
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{js,jsx,mjs,cjs,json,css,html,yml,yaml,sh,md}]
+end_of_line = lf
+
+[Dockerfile]
+end_of_line = lf
+
+[*.{png,jpg,jpeg,webp,gif}]
+insert_final_newline = false
