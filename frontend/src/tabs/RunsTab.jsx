@@ -100,9 +100,6 @@ export function RunsTab() {
   return (
     <section className="panel stack">
       <h2>Runs</h2>
-      <p className="muted">
-        Finished runs newest first · click any row for the full fight breakdown.
-      </p>
 
       {error ? <p className="banner error">{error}</p> : null}
 

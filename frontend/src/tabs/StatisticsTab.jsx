@@ -86,11 +86,6 @@ export function StatisticsTab() {
   return (
     <section className="panel stack">
       <h2>Statistics</h2>
-      <p className="muted">
-        {isAll
-          ? 'Combined stats across all your characters · rows are days · columns are enemy heroes.'
-          : 'Rows are days · columns are enemy heroes · totals include wins across matchups per day.'}
-      </p>
 
       <div className="stats-filter">
         <span className="field-label">Your hero</span>

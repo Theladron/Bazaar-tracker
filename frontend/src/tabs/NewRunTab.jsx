@@ -190,7 +190,6 @@ export function NewRunTab() {
     return (
       <section className="panel stack">
         <h2>Start a new run</h2>
-        <p className="muted">Click your hero, then start the run.</p>
         {notice ? <p className="banner success">{notice}</p> : null}
         {error ? <p className="banner error">{error}</p> : null}
         {pickHint ? <p className="banner warn">{pickHint}</p> : null}
